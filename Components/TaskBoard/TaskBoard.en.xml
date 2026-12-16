@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LibraryResource xmlns="urn:abb-robotics-robotstudio-libraryresource"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="urn:abb-robotics-robotstudio-libraryresource file:///C:\Program%20Files%20(x86)\ABB\SDK\RobotStudio%202025%20SDK\LibraryResourceSchema.xsd">
+  <SmartComponent name="TaskBoard" description="Task table for the robot. Task 1 (MoveL): touch the 4 corner pads of the blue block. Task 2 (MoveJ): press the buttons on towers 1, 2, 3 in order without touching the wall. Pads and buttons turn yellow when the tool tip is close enough to teach the point, and green when the running program touches them. In VR: hold the right thumbstick pressed for 1 second to put the table in front of you.">
+    <DynamicProperty name="ShowTable" description="Show the table top and legs."/>
+    <DynamicProperty name="ShowTask1" description="Show task 1 (MoveL): the blue block, its 4 corner pads and its sign. False removes the task."/>
+    <DynamicProperty name="ShowTask2" description="Show task 2 (MoveJ): the 3 towers, their buttons, the label on the table and the wall. False removes the task."/>
+    <DynamicProperty name="ShowNumbers" description="Show the numbers next to the corner pads and on the buttons."/>
+    <DynamicProperty name="ShowScoreboard" description="Show the scoreboard behind the table."/>
+    <DynamicProperty name="TextOnBlock" description="Text on the front of the blue block (task 1). Empty removes the sign. -> is drawn as an arrow."/>
+    <DynamicProperty name="TextOnTable" description="Text on the label lying on the table (task 2). Empty removes the label. -> is drawn as an arrow."/>
+    <DynamicProperty name="TextBoardTask1" description="Name of task 1 on the scoreboard. Long texts are made smaller to fit."/>
+    <DynamicProperty name="TextBoardTask2" description="Name of task 2 on the scoreboard. Long texts are made smaller to fit."/>
+    <DynamicProperty name="TextBoardHint" description="Bottom line of the scoreboard before the first run. Empty for none."/>
+    <DynamicProperty name="ColorTable" description="Colour of the table top: a name such as White or LightGray, or R,G,B numbers 0-255 such as 214,206,190."/>
+    <DynamicProperty name="ColorBlock" description="Colour of the task 1 block (name or R,G,B)."/>
+    <DynamicProperty name="ColorTowers" description="Colour of the task 2 towers (name or R,G,B)."/>
+    <DynamicProperty name="ColorWall" description="Colour of the see-through wall (name or R,G,B). It stays see-through."/>
+    <DynamicProperty name="ColorPads" description="Colour of the corner pads when nothing touches them (name or R,G,B)."/>
+    <DynamicProperty name="ColorButtons" description="Colour of the buttons when nothing touches them (name or R,G,B)."/>
+    <DynamicProperty name="ColorTouch" description="Colour of a pad or button while the tool tip is on it during teaching (name or R,G,B). A lighter shade shows when the tip is close."/>
+    <DynamicProperty name="ColorDone" description="Colour of a pad or button reached by the running program (name or R,G,B)."/>
+    <DynamicProperty name="ColorWrongOrder" description="Colour of a button pressed out of order (name or R,G,B)."/>
+    <DynamicProperty name="ColorPath" description="Colour of the path line of the tool tip (name or R,G,B)."/>
+    <DynamicProperty name="ColorReachZone" description="Colour of the reach zone on the table (name or R,G,B)."/>
+    <DynamicProperty name="AutoPlaceInVr" description="When VR starts, move your view so that you stand at the front of the table, facing the robot."/>
+    <DynamicProperty name="StandDistance" description="How far in front of the table's front edge you stand after placing in VR."/>
+    <DynamicProperty name="ShowWall" description="Show the see-through wall between tower 2 and tower 3 (the harder version of task 2)."/>
+    <DynamicProperty name="ShowReachZone" description="Show the area of the table the robot reaches comfortably."/>
+    <DynamicProperty name="ShowPathLine" description="Draw the path of the tool tip while a program runs (cleared when the next run starts)."/>
+    <DynamicProperty name="TouchTolerance" description="How close the tool tip must come to a pad or button to count as touching it."/>
+    <DynamicProperty name="SnapToRobot" description="Set to True to put the table under the robot again (its origin on the robot base)."/>
+    <DynamicProperty name="PlacedAtRobot" description="True once the table has been placed under the robot."/>
+    <DynamicProperty name="Status" description="Progress of the tasks in the current or last run."/>
+  </SmartComponent>
+</LibraryResource>

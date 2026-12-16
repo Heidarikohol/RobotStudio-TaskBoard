@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<lc:LibraryCompiler xmlns:lc="urn:abb-robotics-robotstudio-librarycompiler"
+                    xmlns="urn:abb-robotics-robotstudio-graphiccomponent"
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                    xsi:schemaLocation="urn:abb-robotics-robotstudio-librarycompiler file:///C:\Program%20Files%20(x86)\ABB\SDK\RobotStudio%202025%20SDK\LibraryCompilerSchema.xsd
+                                        urn:abb-robotics-robotstudio-graphiccomponent file:///C:\Program%20Files%20(x86)\ABB\SDK\RobotStudio%202025%20SDK\GraphicComponentSchema.xsd">
+  <lc:Library fileName="..\TaskBoard.rslib">
+    <lc:DocumentProperties>
+      <lc:Author>immer</lc:Author>
+      <lc:Image source="TaskBoard.png"/>
+    </lc:DocumentProperties>
+    <!--
+      The task table: a simple table under the robot with the two teaching tasks on it.
+      Origin = centre of the robot base, on the table top. +X points from the robot to the user
+      (the user stands at the front edge, X = 800 mm), Z up. When the component is first added to
+      a station, the code-behind puts this origin on the robot's base.
+
+      Task 1 (MoveL): the blue block, 4 corner pads on its top (drawn by the code-behind).
+      Task 2 (MoveJ): 3 towers with a push button on top (buttons drawn by the code-behind), and
+      a see-through wall between tower 2 and tower 3 (part "Wall"; ShowWall hides it).
+
+      The positions below must stay in step with the constants at the top of BoardRuntime.cs.
+      The table height (665 mm, legs 625 mm) matches the robot's current base height.
+    -->
+    <SmartComponent name="TaskBoard" icon="TaskBoard.png"
+                    codeBehind="TaskBoard.CodeBehind,TaskBoard.dll"
+                    perInstanceCodeBehind="true"
+                    canBeSimulated="false">
+      <Properties>
+        <!-- Show / hide (False removes the thing from the table). -->
+        <DynamicProperty name="ShowTable" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="ShowTask1" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="ShowTask2" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="ShowNumbers" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="ShowScoreboard" valueType="System.Boolean" value="true"/>
+        <!-- Texts (empty = that sign or line is removed). -->
+        <DynamicProperty name="TextOnBlock" valueType="System.String" value="TASK 1 · MoveL"/>
+        <DynamicProperty name="TextOnTable" valueType="System.String" value="TASK 2 · MoveJ:  1 → 2 → 3"/>
+        <DynamicProperty name="TextBoardTask1" valueType="System.String" value="TASK 1  MoveL"/>
+        <DynamicProperty name="TextBoardTask2" valueType="System.String" value="TASK 2  MoveJ"/>
+        <DynamicProperty name="TextBoardHint" valueType="System.String" value="Teach the positions, then press Play in the Wizard"/>
+        <!-- Colours: a name (Red, LightBlue, ...) or R,G,B numbers 0-255. -->
+        <DynamicProperty name="ColorTable" valueType="System.String" value="214,206,190"/>
+        <DynamicProperty name="ColorBlock" valueType="System.String" value="60,120,190"/>
+        <DynamicProperty name="ColorTowers" valueType="System.String" value="150,150,158"/>
+        <DynamicProperty name="ColorWall" valueType="System.String" value="150,190,235"/>
+        <DynamicProperty name="ColorPads" valueType="System.String" value="240,240,240"/>
+        <DynamicProperty name="ColorButtons" valueType="System.String" value="205,35,35"/>
+        <DynamicProperty name="ColorTouch" valueType="System.String" value="255,196,0"/>
+        <DynamicProperty name="ColorDone" valueType="System.String" value="40,190,70"/>
+        <DynamicProperty name="ColorWrongOrder" valueType="System.String" value="255,130,0"/>
+        <DynamicProperty name="ColorPath" valueType="System.String" value="0,170,255"/>
+        <DynamicProperty name="ColorReachZone" valueType="System.String" value="198,226,194"/>
+        <!-- Behaviour. -->
+        <DynamicProperty name="AutoPlaceInVr" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="StandDistance" valueType="System.Double" value="0.3">
+          <Attribute key="Quantity" value="Length"/>
+          <Attribute key="MinValue" value="0"/>
+          <Attribute key="MaxValue" value="3"/>
+        </DynamicProperty>
+        <DynamicProperty name="ShowWall" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="ShowReachZone" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="ShowPathLine" valueType="System.Boolean" value="true"/>
+        <DynamicProperty name="TouchTolerance" valueType="System.Double" value="0.015">
+          <Attribute key="Quantity" value="Length"/>
+          <Attribute key="MinValue" value="0.003"/>
+          <Attribute key="MaxValue" value="0.1"/>
+        </DynamicProperty>
+        <DynamicProperty name="SnapToRobot" valueType="System.Boolean" value="false"/>
+        <DynamicProperty name="PlacedAtRobot" valueType="System.Boolean" value="false" readOnly="true"/>
+        <DynamicProperty name="Status" valueType="System.String" value="" readOnly="true"/>
+      </Properties>
+      <GraphicComponents>
+        <Part name="Table" lengthUnit="mm">
+          <Bodies>
+            <SolidBox t="-200,-800,-40" size="1000,1600,40" color="214,206,190"/>
+            <SolidBox t="-180,-780,-665" size="60,60,625" color="85,85,92"/>
+            <SolidBox t="-180,720,-665" size="60,60,625" color="85,85,92"/>
+            <SolidBox t="720,-780,-665" size="60,60,625" color="85,85,92"/>
+            <SolidBox t="720,720,-665" size="60,60,625" color="85,85,92"/>
+          </Bodies>
+        </Part>
+        <Part name="CornerBlock" lengthUnit="mm">
+          <Bodies>
+            <SolidBox t="325,-200,0" size="250,400,80" color="60,120,190"/>
+          </Bodies>
+        </Part>
+        <Part name="Tower1" lengthUnit="mm">
+          <Bodies>
+            <SolidCylinder t="155.3,579.6,0" radius="40" height="150" color="150,150,158"/>
+          </Bodies>
+        </Part>
+        <Part name="Tower2" lengthUnit="mm">
+          <Bodies>
+            <SolidCylinder t="676.6,-246.3,0" radius="40" height="200" color="150,150,158"/>
+          </Bodies>
+        </Part>
+        <Part name="Tower3" lengthUnit="mm">
+          <Bodies>
+            <SolidCylinder t="-47.9,-547.9,0" radius="40" height="300" color="150,150,158"/>
+          </Bodies>
+        </Part>
+        <!-- See-through wall between tower 2 and tower 3: a direct joint move from 2 to 3 swings through it. -->
+        <Part name="Wall" lengthUnit="mm">
+          <Bodies>
+            <SolidBox t="150,-410,0" size="650,20,380" color="150,190,235,90"/>
+          </Bodies>
+        </Part>
+      </GraphicComponents>
+      <Assets>
+        <Asset source="TaskBoard.dll"/>
+      </Assets>
+    </SmartComponent>
+  </lc:Library>
+</lc:LibraryCompiler>

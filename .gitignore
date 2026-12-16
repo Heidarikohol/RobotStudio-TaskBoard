@@ -1,0 +1,22 @@
+# Only the task table (TaskBoard) component, its photo and the README are kept in git.
+# Everything else in this RobotStudio project folder stays local (station, virtual controller,
+# PDFs, other photos, the Flexpendant scene, build output and the local backup copies).
+
+/*
+!/.gitignore
+!/README.md
+!/Components/
+
+/Components/*
+!/Components/TaskBoard/
+!/Components/TaskBoard.rslib
+!/Components/TaskBoard_photo.png
+
+/Components/TaskBoard/bin/
+/Components/TaskBoard/obj/
+/Components/TaskBoard/previous_version_*/
+/Components/TaskBoard/*.dll
+
+*.pdf
+*.mp4
+*.rsautosave
